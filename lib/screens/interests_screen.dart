@@ -47,10 +47,6 @@ class _InterestsScreenState extends State<InterestsScreen> {
     return SkyScaffold(
       showXp: false,
       skyHeight: onboardingSkyHeight(context),
-      clouds: const [
-        CloudSpec(x: 0.25, top: 50, width: 120, speed: 8),
-        CloudSpec(x: 0.85, top: 20, width: 80, speed: 14),
-      ],
       body: Padding(
         padding: const EdgeInsets.fromLTRB(16, 40, 16, 24),
         child: Column(

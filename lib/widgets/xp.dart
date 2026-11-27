@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../data/mock_data.dart';
 import '../theme.dart';
+import 'app_lottie.dart';
 import 'controls.dart';
 
 /// Small pill in the sky header showing the player's XP. Counts up when XP
@@ -107,12 +108,11 @@ class _CelebrationState extends State<_Celebration> with SingleTickerProviderSta
             elevation: 12,
             child: Container(
               width: 300,
-              padding: const EdgeInsets.fromLTRB(24, 28, 24, 20),
+              padding: const EdgeInsets.fromLTRB(24, 12, 24, 20),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Icon(Icons.emoji_events_rounded, color: AppColors.accent, size: 64),
-                  const SizedBox(height: 8),
+                  const AppLottie(AppAnimation.trophy, width: 150, height: 150, repeat: false),
                   Text(
                     widget.title,
                     textAlign: TextAlign.center,

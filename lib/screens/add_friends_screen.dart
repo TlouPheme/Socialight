@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../data/mock_data.dart';
 import '../theme.dart';
+import '../widgets/app_lottie.dart';
 import '../widgets/controls.dart';
 import '../widgets/sky.dart';
 import 'home_shell.dart';
@@ -64,7 +65,6 @@ class _AddFriendsScreenState extends State<AddFriendsScreen> {
       showXp: !widget.onboarding,
       skyHeight: onboardingSkyHeight(context),
       leading: const MenuButton(),
-      clouds: const [CloudSpec(x: 0.33, top: 50, width: 100, speed: 8)],
       decorations: [
         Positioned(top: 30, left: width * 0.17, child: Birds(width: width * 0.66)),
       ],
@@ -91,7 +91,20 @@ class _AddFriendsScreenState extends State<AddFriendsScreen> {
             ),
             const SizedBox(height: 12),
             Expanded(
-              child: results.isEmpty
+              child: results.isEmpty && _search.text.isEmpty && _selected.isEmpty
+                  ? const SingleChildScrollView(
+                      child: Column(
+                        children: [
+                          AppLottie(AppAnimation.inviteFriends, width: 200, height: 200),
+                          Text(
+                            'Search for friends by name to add them.',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(color: Colors.black54),
+                          ),
+                        ],
+                      ),
+                    )
+                  : results.isEmpty
                   ? Center(
                       child: Text(
                         _search.text.isEmpty
