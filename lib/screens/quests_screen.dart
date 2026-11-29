@@ -97,11 +97,6 @@ class _QuestsScreenState extends State<QuestsScreen> {
         // The sky shrinks when a quest is expanded, as in the mockups.
         skyHeight: _expandedId == null ? 150 : 64,
         leading: const MenuButton(),
-        clouds: const [
-          CloudSpec(x: -0.05, top: 50, width: 80, speed: 15),
-          CloudSpec(x: 0.5, top: 40, width: 110, speed: 9),
-          CloudSpec(x: 0.38, top: -16, width: 100, speed: 6),
-        ],
         body: ListView(
           padding: const EdgeInsets.fromLTRB(36, 44, 36, 32),
           children: [

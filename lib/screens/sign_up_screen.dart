@@ -70,11 +70,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
     return SkyScaffold(
       showXp: false,
       skyHeight: onboardingSkyHeight(context),
-      clouds: const [
-        CloudSpec(x: 0.03, top: 40, width: 95, speed: 9),
-        CloudSpec(x: 0.35, top: 70, width: 115, speed: 6),
-        CloudSpec(x: 0.72, top: 60, width: 90, speed: 13),
-      ],
       body: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(36, 28, 36, 24),
         child: AutofillGroup(

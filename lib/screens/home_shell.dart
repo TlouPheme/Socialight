@@ -52,7 +52,10 @@ class _HomeShellState extends State<HomeShell> {
     return Scaffold(
       body: IndexedStack(
         index: _index,
-        children: const [QuestsScreen(), LockBoxScreen(), LeaderboardScreen(), ProfileScreen()],
+        children: [
+          for (final (i, tab) in const [QuestsScreen(), LockBoxScreen(), LeaderboardScreen(), ProfileScreen()].indexed)
+            TickerMode(enabled: i == _index, child: tab),
+        ],
       ),
       bottomNavigationBar: NavigationBarTheme(
         data: NavigationBarThemeData(

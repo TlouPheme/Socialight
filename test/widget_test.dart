@@ -6,8 +6,8 @@ import 'package:socialight/screens/interests_screen.dart';
 import 'package:socialight/screens/home_shell.dart';
 import 'package:socialight/screens/login_screen.dart';
 import 'package:socialight/screens/quests_screen.dart';
+import 'package:socialight/widgets/app_lottie.dart';
 import 'package:socialight/widgets/controls.dart';
-import 'package:socialight/widgets/sky.dart';
 
 // Pump screens without the Google Fonts theme so tests don't hit the network.
 Widget wrap(Widget home) => MaterialApp(home: home);
@@ -18,7 +18,7 @@ PillButton pill(WidgetTester tester, String label) =>
 void main() {
   setUp(() {
     appState.signOut();
-    CloudLayer.animate = false;
+    AppLottie.animate = false;
   });
 
   testWidgets('login is enabled once email and password are filled', (tester) async {

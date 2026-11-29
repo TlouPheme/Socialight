@@ -52,11 +52,6 @@ class _LoginScreenState extends State<LoginScreen> {
     return SkyScaffold(
       showXp: false,
       skyHeight: sky,
-      clouds: [
-        CloudSpec(x: 0.15, top: sky * 0.28, width: 110, speed: 8),
-        CloudSpec(x: 0.8, top: sky * 0.30, width: 100, speed: 14),
-        CloudSpec(x: -0.1, top: sky * 0.6, width: 70, speed: 20),
-      ],
       decorations: [
         Positioned(
           top: sky * 0.32,
@@ -68,7 +63,8 @@ class _LoginScreenState extends State<LoginScreen> {
             style: TextStyle(fontSize: 36, fontWeight: FontWeight.w700, color: AppColors.ink),
           ),
         ),
-        const Positioned(bottom: 8, left: 0, right: 0, child: Center(child: TreeTop())),
+        // Only the canopy peeks over the card; the trunk sits behind it.
+        const Positioned(bottom: -78, left: 0, right: 0, child: Center(child: TreeTop())),
       ],
       body: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(36, 44, 36, 24),

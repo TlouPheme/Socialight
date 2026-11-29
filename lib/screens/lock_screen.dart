@@ -4,8 +4,10 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:lottie/lottie.dart' show LottieComposition;
 
 import '../data/mock_data.dart';
+import '../widgets/app_lottie.dart';
 
 /// Result of a Lock Box session, returned when the user swipes up.
 class LockSession {
@@ -28,7 +30,7 @@ class LockScreen extends StatefulWidget {
   State<LockScreen> createState() => _LockScreenState();
 }
 
-class _LockScreenState extends State<LockScreen> {
+class _LockScreenState extends State<LockScreen> with SingleTickerProviderStateMixin {
   static const _messages = [
     "You're doing great, don't give up now!",
     'Look up, the world is out there.',
@@ -45,6 +47,12 @@ class _LockScreenState extends State<LockScreen> {
   late final Timer _timer;
   DateTime _now = DateTime.now();
 
+  /// Plays the "lock opens into a tick" animation after the swipe up.
+  late final _unlockAnim = AnimationController(vsync: this);
+  LockSession? _session;
+  bool _closed = false;
+  double _dragDistance = 0;
+
   Duration get _elapsed => _now.difference(_start);
 
   @override
@@ -57,14 +65,34 @@ class _LockScreenState extends State<LockScreen> {
   @override
   void dispose() {
     _timer.cancel();
+    _unlockAnim.dispose();
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
     super.dispose();
   }
 
   void _unlock() {
+    if (_session != null) return;
     final session = LockSession(DateTime.now().difference(_start));
     if (session.xp > 0) appState.addXp(session.xp);
-    Navigator.of(context).pop(session);
+    setState(() => _session = session);
+    if (!AppLottie.animate || MediaQuery.disableAnimationsOf(context)) {
+      _close();
+    } else {
+      // Fallback in case the animation fails to load.
+      Future.delayed(const Duration(seconds: 4), _close);
+    }
+  }
+
+  void _onUnlockLoaded(LottieComposition composition) {
+    _unlockAnim
+      ..duration = composition.duration * 0.45
+      ..forward().whenComplete(() => Future.delayed(const Duration(milliseconds: 250), _close));
+  }
+
+  void _close() {
+    if (_closed || !mounted) return;
+    _closed = true;
+    Navigator.of(context).pop(_session);
   }
 
   @override
@@ -81,8 +109,11 @@ class _LockScreenState extends State<LockScreen> {
       child: Scaffold(
         body: GestureDetector(
           behavior: HitTestBehavior.opaque,
+          // Unlock on a quick flick up, or a slower swipe that travels far enough.
+          onVerticalDragStart: (_) => _dragDistance = 0,
+          onVerticalDragUpdate: (d) => _dragDistance += d.delta.dy,
           onVerticalDragEnd: (d) {
-            if ((d.primaryVelocity ?? 0) < -250) _unlock();
+            if ((d.primaryVelocity ?? 0) < -250 || _dragDistance < -120) _unlock();
           },
           child: Stack(
             fit: StackFit.expand,
@@ -105,13 +136,32 @@ class _LockScreenState extends State<LockScreen> {
                             filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
                             child: Container(
                               width: circle,
+                              alignment: Alignment.center,
                               height: circle,
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
                                 color: Colors.white.withValues(alpha: 0.18),
                                 border: Border.all(color: Colors.white.withValues(alpha: 0.6), width: 1.5),
                               ),
-                              child: Icon(Icons.lock_outline, size: circle * 0.4, color: const Color(0xFF3E5A72)),
+                              child: AnimatedSwitcher(
+                                duration: const Duration(milliseconds: 300),
+                                child: _session == null
+                                    ? AppLottie(
+                                        AppAnimation.sunrise,
+                                        key: const ValueKey('sunrise'),
+                                        width: circle * 0.85,
+                                        semanticLabel: 'Phone locked',
+                                      )
+                                    : AppLottie(
+                                        AppAnimation.unlock,
+                                        key: const ValueKey('unlock'),
+                                        width: circle * 0.6,
+                                        height: circle * 0.6,
+                                        controller: _unlockAnim,
+                                        onLoaded: _onUnlockLoaded,
+                                        semanticLabel: 'Unlocked',
+                                      ),
+                              ),
                             ),
                           ),
                         ),

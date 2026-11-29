@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../data/mock_data.dart';
+import '../widgets/app_lottie.dart';
 import '../widgets/controls.dart';
 import '../widgets/sky.dart';
 import '../widgets/xp.dart';
@@ -51,6 +52,8 @@ class LockBoxScreen extends StatelessWidget {
               child: PageHeader(title: 'Lock Box', subtitle: 'Spend time without phone to gain xp points'),
             ),
             const Spacer(),
+            const Center(child: AppLottie(AppAnimation.meditation, width: 200, height: 200)),
+            const SizedBox(height: 24),
             PillButton(
               label: 'Lock phone',
               icon: Icons.lock_outline,
